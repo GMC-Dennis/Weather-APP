@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <div class="bg-layer" id="bgLayer"></div>
+
+    <main class="app">
+
+      <div class="api-banner" id="apiBanner">
+        <p>
+          You need a free API key from
+          <a href="https://openweathermap.org/api" target="_blank" rel="noopener">OpenWeatherMap</a>.
+        </p>
+        <div class="api-key-row">
+          <input
+            type="text"
+            id="apiKeyInput"
+            placeholder="Paste your API key here"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="saveKeyBtn">Save key</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="searchBtn" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="error-msg" id="errorMsg"></p>
+
+      <div class="weather-card hidden" id="weatherCard">
+
+        <div class="card-top">
+          <div class="location-block">
+            <h1 class="city-name" id="cityName">—</h1>
+            <p class="country" id="countryName">—</p>
+            <p class="date" id="dateText">—</p>
+          </div>
+          <div class="icon-block">
+            <img id="weatherIcon" src="" alt="Weather icon" />
+            <p class="description" id="weatherDesc">—</p>
+          </div>
+        </div>
+
+        <div class="temp-display">
+          <span class="temp-value" id="tempValue">—</span>
+          <span class="temp-unit">°C</span>
+        </div>
+
+        <p class="feels-like">Feels like <span id="feelsLike">—</span>°C</p>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <div>
+              <span class="stat-value" id="humidity">—</span>
+              <span class="stat-label">Humidity</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+            </svg>
+            <div>
+              <span class="stat-value" id="windSpeed">—</span>
+              <span class="stat-label">Wind</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <div>
+              <span class="stat-value" id="visibility">—</span>
+              <span class="stat-label">Visibility</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3"/>
+              <polyline points="8 13 12 17 16 13"/><line x1="12" y1="7" x2="12" y2="17"/>
+            </svg>
+            <div>
+              <span class="stat-value" id="pressure">—</span>
+              <span class="stat-label">Pressure</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <p>Enter a city name to get started.</p>
+      </div>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
